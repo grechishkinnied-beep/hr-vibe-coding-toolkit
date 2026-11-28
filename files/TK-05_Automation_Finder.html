@@ -1,0 +1,133 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Automation Finder</title><style>:root {
+  --orange: #ff521b;
+  --ink: #171614;
+  --paper: #fff6eb;
+  --gray: #e7e4df;
+  --green: #00583d;
+  --display: "Bahnschrift SemiCondensed", "Arial Narrow", "Segoe UI", sans-serif;
+  --gutter: clamp(18px,5vw,75px);
+  --edge: max(var(--gutter),calc((100% - 1330px) / 2));
+}
+* {box-sizing: border-box}
+body {margin: 0; background: var(--orange); color: var(--ink); font: 17px/1.55 "Segoe UI", system-ui, sans-serif}
+a {color: inherit; text-underline-offset: .19em}
+a:hover {text-decoration-thickness: .16em}
+:focus-visible {outline: 3px solid var(--green); outline-offset: 4px}
+header, footer {padding: 19px var(--edge); border-bottom: 1px solid var(--ink)}
+header {display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 24px}
+nav {display: flex; flex-wrap: wrap; gap: 9px 24px}
+header a {font-weight: 650; text-decoration: none}
+header a:hover {text-decoration: underline}
+.wordmark {font: 700 18px/1.25 var(--display)}
+main {width: 100%; padding: clamp(22px,4vw,63px) var(--edge) 70px}
+h1,h2,h3 {font-family: var(--display); line-height: 1.04; overflow-wrap: anywhere}
+h1 {font-size: clamp(42px,7vw,100px); letter-spacing: -.05em; margin: 13px 0 23px}
+h2 {font-size: clamp(29px,4.7vw,64px); letter-spacing: -.034em; margin: 0 0 18px}
+h3 {font-size: clamp(21px,2.7vw,34px); margin: 0 0 8px}
+p {max-width: 72ch}
+.eyebrow,.stage-label {font-weight: 750}
+section {margin-bottom: clamp(40px,7vw,86px); scroll-margin-top: 16px}
+.grid,.metrics {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,250px),1fr)); gap: 14px}
+.row {display: flex; flex-wrap: wrap; align-items: center; gap: 12px}
+.card,.notice,details {background: var(--paper); border: 1px solid var(--ink); border-radius: 3px; padding: clamp(17px,3vw,30px)}
+.card p {margin-top: 6px}
+.notice,.metrics {margin: 20px 0}
+.metrics b {display: block; font: 700 36px var(--display)}
+details {margin: 12px 0}
+summary {cursor: pointer; font-weight: 700}
+button,.button {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  font: 650 16px/1.35 "Segoe UI", system-ui, sans-serif;
+  padding: 10px 15px;
+  text-decoration: none;
+  cursor: pointer;
+}
+button.secondary,.button.secondary {background: var(--paper); color: var(--ink)}
+button:hover,.button:hover {background: var(--green); color: var(--paper)}
+label {display: block; margin: 10px 0 4px; font-size: 15px; font-weight: 650; min-width: 0}
+input,textarea,select,pre {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 10px;
+  font: 16px/1.5 "Segoe UI",system-ui,sans-serif;
+}
+textarea {min-height: 115px; resize: vertical}
+pre {white-space: pre-wrap; overflow-wrap: anywhere; background: var(--gray)}
+.split {display: grid; grid-template-columns: minmax(155px,.66fr) minmax(0,2fr); gap: clamp(16px,4vw,45px)}
+.split > div {min-width: 0}
+.split p {overflow-wrap: anywhere}
+.toc {align-self: start; position: sticky; top: 16px; padding: 16px; background: var(--green); color: var(--paper); border: 1px solid var(--ink); border-radius: 3px}
+.toc :focus-visible {outline-color: var(--paper)}
+.toc a {display: block; padding: 4px 0; font-size: 15px}
+.scroll {overflow: auto}
+table {border-collapse: collapse; width: 100%; font-size: 15px}
+th,td {border: 1px solid var(--ink); padding: 8px; text-align: left}
+th {background: var(--green); color: var(--paper)}
+footer {background: var(--ink); color: var(--paper); border: 0}
+footer .wordmark {margin-right: 16px}
+footer :focus-visible,.starting-point :focus-visible {outline-color: var(--paper)}
+.tool-nav {gap: 0; border-block: 1px solid var(--ink); margin-bottom: clamp(25px,5vw,65px)}
+.tool-nav a {color: var(--ink); padding: 8px 12px; text-decoration: none; font-size: 15px; font-weight: 650}
+.tool-nav a:first-child {padding-left: 0}
+.tool-nav a:hover {text-decoration: underline}
+.tool-nav a[aria-current] {background: var(--ink); color: var(--paper); padding-inline: 12px}
+.tool-intro {margin-bottom: 28px; max-width: 900px}
+.tool-intro > .eyebrow {margin: 0 0 7px}
+.tool-intro h1 {margin: 0 0 16px}
+.tool-intro > .row {margin-top: 22px}
+.tool-content {
+  padding: clamp(16px,4vw,45px);
+  border: 1px solid var(--ink);
+  border-top: 6px solid var(--green);
+  border-radius: 3px;
+  background: var(--paper);
+}
+.tool-content > :first-child {margin-top: 0}
+.tool-content > :last-child {margin-bottom: 0}
+.tool-content .card,.tool-content details {background: var(--paper); border-color: var(--ink)}
+.tool-content details[open] {border-left: 4px solid var(--green)}
+.tool-content #example {margin-top: 44px}
+.tool-content .split section {border-bottom: 1px solid var(--ink); padding-bottom: 22px}
+.tool-content .split h2 {font-size: clamp(24px,4vw,45px)}
+.tool-content #result {background: var(--green); color: var(--paper)}
+.tool-content #totals .card {background: var(--green); color: var(--paper)}
+@media (max-width: 650px) {
+  .split {grid-template-columns: 1fr}
+  .toc {position: static}
+  header {padding-block: 12px}
+  nav {gap: 8px 14px}
+  .tool-nav {column-gap: 5px; row-gap: 0}
+  .tool-nav a {padding: 6px 8px; font-size: 14px}
+  .tool-content .row > label {width: 100%}
+}
+@media print {
+  body,th,.card,.notice,details {background: white; color: black}
+  header,footer,button,.button,.toc {display: none}
+  main {width: auto; padding: 0}
+  .split {display: block}
+  .tool-nav {display: none}
+  .tool-content {border: 0; padding: 0}
+}
+</style><main><div class="tool-intro"><p class="eyebrow">Automation Finder</p><h1>Automation Finder</h1><p>Сравните несколько процессов по возможной пользе и простоте. Все расчёты — сценарный прогноз за один месяц, а не доказанный эффект.</p></div><div class="tool-content"><div class="notice">Используйте только синтетические или обезличенные описания. Повторения — на одного исполнителя, если каждый выполняет весь объём. Если команда делит общий объём, укажите одного исполнителя.</div>
+<div class="row"><button id="add">Добавить процесс</button><button class="secondary" id="demo">Учебный пример</button><button class="secondary" id="export">Экспорт JSON</button><label>Импорт JSON <input type="file" id="import" accept=".json,application/json"></label></div><p id="message" role="status"></p><div id="processes"></div><div class="metrics" id="totals"></div><h2>Матрица ценность × простота</h2><div class="grid" id="matrix"></div>
+<details><summary>Как устроена оценка</summary><p>Трудозатраты = минуты на случай × повторения в месяц × исполнители / 60. Остаток считается по той же формуле с новым временем. Возможное высвобождение = исходные часы − остаточные часы. Отрицательное значение означает рост нагрузки.</p><p>Баллы времени: менее 2 ч — 1; от 2 до 5 — 2; от 5 до 10 — 3; от 10 до 20 — 4; от 20 — 5. Ценность = среднее баллов времени и управленческих потерь. Потери оцениваются человеком: 1 — неудобство, 3 — регулярные задержки, 5 — существенный срыв процесса. Денежная оценка не подразумевается.</p><p>Простота = среднее трёх оценок: ясность правил, готовность данных, независимость от интеграций. 1 — неясно/данных нет/сложные интеграции; 3 — частично готово; 5 — ясно/данные готовы/интеграции не нужны. Высокий уровень — от 3.5. При нулевом или отрицательном высвобождении высокий балл потерь не доказывает пользу автоматизации. Матрица помогает обсудить приоритет, но не принимает решение.</p><p>Сохранение — в этом браузере, если доступно. Браузер может удалить данные. Регулярно экспортируйте JSON. Импорт заменяет текущий список только после проверки и подтверждения. Стоимость внедрения и сопровождения рассматривается отдельно в калькуляторе эффекта.</p></details></div></main><script>const $=s=>document.querySelector(s);let rows=[];const key='hr-finder-v03';
+const demo=[{name:'Сверка планов адаптации',minutes:30,repeats:20,people:1,residual:15,loss:3,rules:5,data:4,integration:5},{name:'Сводка обучения',minutes:45,repeats:8,people:1,residual:10,loss:4,rules:4,data:3,integration:4}];
+function calc(r){const before=r.minutes*r.repeats*r.people/60,after=r.residual*r.repeats*r.people/60,saved=before-after,time=saved<2?1:saved<5?2:saved<10?3:saved<20?4:5;return {before,after,saved,value:(time+r.loss)/2,ease:(r.rules+r.data+r.integration)/3}}
+function valid(a){return Array.isArray(a)&&a.length<=100&&a.every(r=>r&&typeof r.name==='string'&&r.name.length<=150&&['minutes','repeats','people','residual','loss','rules','data','integration'].every(k=>typeof r[k]==='number'&&Number.isFinite(r[k])&&r[k]>=0&&r[k]<=1000000)&&r.people>=1&&Number.isInteger(r.people)&&Number.isInteger(r.repeats)&&['loss','rules','data','integration'].every(k=>Number.isInteger(r[k])&&r[k]>=1&&r[k]<=5))}
+function msg(t){$('#message').textContent=t}function save(){try{localStorage.setItem(key,JSON.stringify(rows));msg('Сохранено в этом браузере. Для резервной копии экспортируйте JSON.')}catch{msg('Хранилище недоступно. Данные остаются до закрытия страницы; экспортируйте JSON.')}}
+const labels={name:'Название процесса',minutes:'Минут на случай сейчас',repeats:'Повторений в месяц',people:'Исполнителей на случай',residual:'Минут на случай после изменения',loss:'Управленческие потери · 1–5',rules:'Ясность правил · 1–5',data:'Готовность данных · 1–5',integration:'Независимость от интеграций · 1–5'};
+function render(){const host=$('#processes');host.replaceChildren();rows.forEach((r,i)=>{const card=document.createElement('div');card.className='card';card.style.margin='20px 0';const h=document.createElement('h3');h.textContent=`Процесс ${i+1}`;card.append(h);const grid=document.createElement('div');grid.className='grid';Object.entries(labels).forEach(([k,label])=>{const l=document.createElement('label');l.textContent=label;const input=document.createElement('input');input.value=r[k];input.type=k==='name'?'text':'number';input.maxLength=150;if(k!=='name'){input.min=['people','loss','rules','data','integration'].includes(k)?1:0;input.max=['loss','rules','data','integration'].includes(k)?5:1000000;input.step=['minutes','residual'].includes(k)?'any':'1'}input.onchange=()=>{const val=k==='name'?input.value:Number(input.value);const proposed=rows.map((a,j)=>j===i?{...a,[k]:val}:a);if(input.value===''||!input.checkValidity()||!valid(proposed)){msg('Введите допустимое значение. Пустые, отрицательные и дробные количества не принимаются.');input.value=r[k];return}rows=proposed;save();summary()};l.append(input);grid.append(l)});card.append(grid);const del=document.createElement('button');del.textContent='Удалить процесс';del.className='secondary';del.style.marginTop='18px';del.onclick=()=>{if(confirm('Удалить этот процесс?')){rows.splice(i,1);save();render()}};card.append(del);host.append(card)});summary()}
+function summary(){const cs=rows.map(calc),sum=k=>cs.reduce((a,c)=>a+c[k],0);$('#totals').replaceChildren();[['Сейчас, ч/мес',sum('before')],['Останется, ч/мес',sum('after')],['Прогноз высвобождения, ч/мес',sum('saved')]].forEach(([label,n])=>{const d=document.createElement('div');d.className='card';d.textContent=label;const b=document.createElement('b');b.textContent=n.toLocaleString('ru',{maximumFractionDigits:1});d.append(b);$('#totals').append(d)});$('#matrix').replaceChildren();rows.forEach((r,i)=>{const c=cs[i],d=document.createElement('div');d.className='card';const h=document.createElement('h3');h.textContent=r.name||'Без названия';const p=document.createElement('p');p.textContent=`${c.value>=3.5?(c.ease>=3.5?'Кандидат на первый пилот':'Ценно, нужна подготовка'):(c.ease>=3.5?'Небольшой эксперимент':'Пока низкий приоритет')}. Ценность ${c.value.toFixed(1)} / 5; простота ${c.ease.toFixed(1)} / 5. Прогноз ${c.saved.toFixed(1)} ч/мес.`;d.append(h,p);$('#matrix').append(d)})}
+$('#add').onclick=()=>{if(rows.length>=100)return msg('Лимит — 100 процессов.');rows.push({name:'Новый процесс',minutes:0,repeats:0,people:1,residual:0,loss:1,rules:1,data:1,integration:1});save();render()};$('#demo').onclick=()=>{if(rows.length&&!confirm('Заменить список учебным примером?'))return;rows=structuredClone(demo);save();render()};
+$('#export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({schemaVersion:1,processes:rows},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='automation-finder.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('#import').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>1000000)throw Error('Файл больше 1 МБ');const data=JSON.parse(await f.text());if(data.schemaVersion!==1||!valid(data.processes))throw Error('Неверная структура или значения');if(!confirm('Заменить текущие процессы данными из файла?'))return;rows=data.processes.map(r=>Object.fromEntries(Object.keys(labels).map(k=>[k,r[k]])));save();render()}catch(err){msg('Импорт отклонён: '+err.message+'. Текущие данные сохранены.')}finally{e.target.value=''}};
+try{const v=JSON.parse(localStorage.getItem(key)||'null');if(valid(v))rows=v;else rows=[]}catch{msg('Не удалось прочитать хранилище. Используйте импорт резервной копии.')}render();
+</script></html>
