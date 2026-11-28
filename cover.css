@@ -1,0 +1,118 @@
+.onepage > main {padding: 0}
+.poster {
+  display: grid;
+  grid-template-columns: minmax(0,1.04fr) minmax(0,1.95fr) minmax(0,.64fr);
+  align-items: end;
+  min-height: calc(100svh - 66px);
+  gap: clamp(12px,2vw,34px);
+  margin: 0;
+  padding: clamp(24px,4.5vh,60px) var(--edge) 0;
+  background: var(--orange);
+}
+.poster h1 {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  margin: 0 0 clamp(28px,6vh,88px);
+  font-size: clamp(43px,6.45vw,115px);
+  line-height: .85;
+  overflow-wrap: normal;
+}
+.poster h1 span {display: block}
+.poster h1 span:first-child {font-size: .76em; margin-bottom: .16em}
+.poster h1 span:last-child {color: white}
+.poster-filter {position: absolute}
+.poster-photo {
+  display: block;
+  align-self: end;
+  justify-self: center;
+  width: min(100%,max(320px,calc(100svh - 110px)),850px);
+  height: auto;
+  border: 0;
+  filter: url(#portrait-matte);
+}
+.poster-words {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  display: grid;
+  gap: clamp(7px,1.15vw,16px);
+  padding-bottom: clamp(18px,5vh,70px);
+  color: var(--ink);
+  margin-inline-start: clamp(-95px,-6vw,-56px);
+  font: 750 clamp(24px,2.55vw,48px)/.92 var(--display);
+  letter-spacing: -.04em;
+  text-align: right;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.poster-words .poster-hr {font-size: 3.55em; line-height: .74; color: var(--paper)}
+.poster-words span:nth-child(4) {font-size: 1.5em}
+.poster-words span:nth-child(3n+1) {font-weight: 500}
+.material-stage {padding: clamp(35px,7vw,96px) var(--edge); border-top: 1px solid var(--ink)}
+.toolkit-heading {border-bottom: 1px solid var(--ink); margin-bottom: 25px; padding-bottom: 12px}
+.toolkit-heading h2 {font-size: clamp(48px,9vw,128px); margin-bottom: 0}
+.starting-point {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr);
+  align-items: center;
+  gap: clamp(20px,5vw,65px);
+  padding: clamp(22px,5vw,55px);
+  background: var(--green);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+}
+.starting-point h3 {font-size: clamp(34px,6vw,78px)}
+.starting-point {box-shadow: 6px 6px 0 var(--ink)}
+.starting-point .button {background: var(--paper); color: var(--ink)}
+.starting-point .button:hover {background: var(--orange)}
+.finder-example {padding: 14px; border: 1px solid var(--paper); border-radius: 3px}
+.finder-example p {margin: 0 0 8px}
+.finder-example div {padding: 6px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 11px; border-top: 1px solid var(--paper)}
+.finder-example strong {font: 700 32px var(--display)}
+.toolkit-grid {grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px}
+.toolkit-grid .card {display: flex; flex-direction: column; min-height: 190px; box-shadow: 3px 3px 0 var(--ink)}
+.toolkit-grid .card a {margin-top: auto; font-weight: 700; align-self: start}
+.toolkit-grid .card:is(:hover,:focus-within) {background: var(--green); color: var(--paper)}
+.toolkit-grid .card :focus-visible {outline-color: var(--paper)}
+.contact-links {display: flex; flex-wrap: wrap; gap: 10px 22px; overflow-wrap: anywhere}
+.idea-list details {margin: 0}
+.idea-list {align-items: start}
+.idea-list details[open] {border-color: var(--green)}
+.idea-list details p {margin-bottom: 0}
+.conference-prompt {
+  padding: clamp(22px,4vw,45px);
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.conference-prompt details {margin-bottom: 0}
+.conference-prompt pre {max-height: min(55vh,580px); overflow: auto}
+#contacts {margin-bottom: 0}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.onepage) {scroll-behavior: smooth}
+  .toolkit-grid .card {transition: background-color .25s ease,color .25s ease,transform .25s ease,box-shadow .25s ease}
+  .toolkit-grid .card:is(:hover,:focus-within) {transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink)}
+  @supports (animation-timeline: view()) {
+    @keyframes enter-material {from {transform: translateY(24px);opacity: .4} to {transform: translateY(0);opacity: 1}}
+    .toolkit-heading {animation: enter-material linear both; animation-timeline: view(); animation-range: entry 0% cover 36%}
+  }
+}
+@media (max-width: 1000px) {
+  .poster {grid-template-columns: minmax(0,1fr) minmax(0,1.65fr); align-content: center}
+  .poster h1 {font-size: clamp(41px,7.6vw,80px)}
+  .poster-words {grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; justify-content: end; gap: 8px 18px; padding-bottom: 0; margin-inline-start: 0; font-size: clamp(18px,2.9vw,28px)}
+  .poster {padding-bottom: 26px}
+  .poster-words span:nth-child(n) {font-size: 1em}
+  .poster-words .poster-hr {color: var(--ink)}
+  .toolkit-grid {grid-template-columns: repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 650px) {
+  .poster {grid-template-columns: 1fr; align-content: start; min-height: calc(100svh - 56px); gap: 16px; padding-block: 16px 27px}
+  .poster h1 {font-size: clamp(44px,13vw,76px); margin: 0; grid-row: 2}
+  .poster-photo {grid-row: 1; width: min(100%,54svh)}
+  .poster-words {grid-row: 3; justify-content: start; padding: 0; font-size: clamp(17px,4.2vw,23px)}
+  .starting-point,.toolkit-grid {grid-template-columns: 1fr}
+  .toolkit-grid .card {min-height: 140px}
+}
